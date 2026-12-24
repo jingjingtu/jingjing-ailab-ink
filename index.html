@@ -32,8 +32,8 @@
       crossorigin
     />
     <link rel="preload" href="assets/jingjing-ink.webp" as="image" />
-    <link rel="stylesheet" href="home.css?v=ink1" />
-    <script defer src="home.js?v=ink1"></script>
+    <link rel="stylesheet" href="home.css?v=ink2" />
+    <script defer src="home.js?v=ink2"></script>
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -288,19 +288,33 @@
       <h2 id="dt"></h2>
       <div class="body"></div>
       <div id="contacts" hidden>
-        <a
-          href="https://www.xiaohongshu.com/user/profile/5a2f4e544eacab266541e219"
-          target="_blank"
-          rel="noopener"
-          >小红书 · 静静兔 <svg><use href="#ne" /></svg></a
-        ><a
-          href="https://www.douyin.com/user/MS4wLjABAAAAKDZwoLqj-v9rdU1U-NyzV5kBXTeiQWGo--y9o-PZ1Og"
-          target="_blank"
-          rel="noopener"
-          >抖音 · 静静兔 <svg><use href="#ne" /></svg></a
-        ><a href="https://github.com/jingjingtu" target="_blank" rel="noopener"
-          >GitHub · jingjingtu <svg><use href="#ne" /></svg
-        ></a>
+        <a class="wechat-card" href="assets/wechat.jpg" target="_blank" rel="noopener">
+          <span class="wechat-code">
+            <img src="assets/wechat.jpg" width="888" height="1140" loading="lazy" alt="静静兔的微信二维码" />
+          </span>
+          <span>微信扫码添加 <svg aria-hidden="true"><use href="#ne" /></svg></span>
+        </a>
+        <div class="contact-links">
+          <a href="tel:+8618210885061" class="phone">
+            <span>电话 · 182 1088 5061</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h3l1.5 5-2 2a15 15 0 0 0 5.5 5.5l2-2L21 15v3a3 3 0 0 1-3.4 3C10 20 4 14 3 6.4A3 3 0 0 1 6 3Z"/>
+            </svg>
+          </a>
+          <a
+            href="https://www.xiaohongshu.com/user/profile/5a2f4e544eacab266541e219"
+            target="_blank"
+            rel="noopener"
+            >小红书 · 静静兔 <svg><use href="#ne" /></svg></a
+          ><a
+            href="https://www.douyin.com/user/MS4wLjABAAAAKDZwoLqj-v9rdU1U-NyzV5kBXTeiQWGo--y9o-PZ1Og"
+            target="_blank"
+            rel="noopener"
+            >抖音 · 静静兔 <svg><use href="#ne" /></svg></a
+          ><a href="https://github.com/jingjingtu" target="_blank" rel="noopener"
+            >GitHub · jingjingtu <svg><use href="#ne" /></svg
+          ></a>
+        </div>
       </div>
     </dialog>
   </body>

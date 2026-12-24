@@ -527,11 +527,90 @@ dialog a {
 dialog a:hover {
   color: var(--focus);
 }
-dialog:has(#contacts:not([hidden])) a {
+dialog:has(#contacts:not([hidden])) p {
+  text-wrap: balance;
+}
+#contacts:not([hidden]) {
+  display: grid;
+  grid-template-columns: 194px 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 22px;
+}
+.wechat-card {
+  flex-direction: column;
+  margin: 0;
+  gap: 6px;
+  font-size: 14px;
+}
+.wechat-code {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+/* Frame the code with a white margin. The link opens the full WeChat card. */
+.wechat-code img {
+  position: absolute;
+  width: 126.1364%;
+  height: auto;
+  left: -13.0682%;
+  top: -36.9318%;
+}
+.wechat-card span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wechat-card svg {
+  width: 15px;
+}
+.contact-links a {
   border-top: 1px solid var(--rule);
-  margin-top: 12px;
+  margin: 0;
+  min-height: 52px;
   justify-content: space-between;
-  padding-top: 12px;
+}
+.contact-links a:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.phone span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(transparent 68%, var(--lime) 68%, var(--lime) 93%, transparent 93%);
+}
+@media (max-width: 560px) {
+  #contacts:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .wechat-card {
+    width: min(100%, 190px);
+    justify-self: center;
+  }
+  .contact-links a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  dialog:has(#contacts:not([hidden])) {
+    padding-block: 16px;
+    max-height: 94svh;
+  }
+  dialog:has(#contacts:not([hidden])) :is(h2, p) {
+    margin-top: 5px;
+  }
+  #contacts:not([hidden]) {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .wechat-card {
+    width: clamp(138px, 25svh, 175px);
+  }
 }
 @media (max-width: 1080px) {
   body {

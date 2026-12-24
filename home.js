@@ -85,15 +85,12 @@ function show(info, contact = false) {
 document
   .querySelectorAll('[data-case]')
   .forEach((el) => (el.onclick = () => show(cases[Number(el.dataset.case)])))
+function showContact() {
+  show(['联系我', '', '静静兔', '欢迎找我聊聊产品、体验设计和你正在做的项目。'], true)
+}
 document
   .querySelectorAll('[data-open]')
-  .forEach(
-    (el) =>
-      (el.onclick = () =>
-        el.dataset.open === 'about'
-          ? show(about)
-          : show(['联系我', '', '静静兔', '欢迎找我聊聊产品、体验设计和你正在做的项目。'], true)),
-  )
+  .forEach((el) => (el.onclick = el.dataset.open === 'about' ? () => show(about) : showContact))
 q('.close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) {
@@ -116,5 +113,12 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.writing a,.wx').forEach((e) => io.observe(e))
 }
 if (location.hash === '#about') show(about)
+if (location.hash === '#contact') showContact()
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#contact') showContact()
+})
+dialog.addEventListener('close', () => {
+  if (location.hash === '#contact') history.replaceState(null, '', location.pathname + location.search)
+})
 if (location.hash === '#work' || location.hash === '#gallery')
   document.querySelector('#projects').scrollIntoView()
